@@ -1,0 +1,106 @@
+package com.hexaware;
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class TreeMain {
+
+	public static int count_nodes(Node root) {
+
+		if (root == null)
+			return 0;
+		return 1 + count_nodes(root.lc) + count_nodes(root.rc);
+
+	}
+
+	public static double height_of_tree(Node root) {
+		if (root == null)
+			return -1;
+		return 1 + Math.max(height_of_tree(root.lc), height_of_tree(root.rc));
+	}
+
+	public static int count_leaves(Node root) {
+		if (root == null)
+			return 0;
+		if (root.lc == null && root.rc == null)
+			return 1;
+		return count_leaves(root.lc) + count_leaves(root.rc);
+	}
+
+	public static void preOrder(Node root) {
+
+		if (root == null)
+			return;
+		System.out.print(root.data + " ");
+		preOrder(root.lc);
+		preOrder(root.rc);
+	}
+
+	public static void inOrder(Node root) {
+
+		if (root == null)
+			return;
+
+		inOrder(root.lc);
+		System.out.print(root.data + " ");
+		inOrder(root.rc);
+	}
+
+	public static void postOrder(Node root) {
+
+		if (root == null)
+			return;
+
+		postOrder(root.lc);
+
+		postOrder(root.rc);
+		System.out.print(root.data + " ");
+	}
+	
+	
+	public static void levelOrder(Node root)
+	{
+		if(root==null) return;
+		
+		Queue<Node> queue=new LinkedList<Node>();
+		queue.add(root);
+		while(!queue.isEmpty())
+		{
+			Node current=queue.poll();
+			System.out.print(current.data+" ");
+			if(current.lc!=null)
+				queue.add(current.lc);
+			if(current.rc!=null)
+				queue.add(current.rc);
+		}
+	}
+
+	public static void main(String[] args) {
+
+		Node root = new Node("Java");
+		root.lc = new Node("cloud");
+		root.rc = new Node("python");
+		root.lc.lc = new Node("aws");
+		root.lc.rc = new Node("azure");
+
+		System.out.println(root.data);
+		System.out.println(root.lc.data);
+		System.out.println(root.rc.data);
+
+		System.out.println(count_nodes(root));
+		System.out.println(height_of_tree(root));
+		System.out.println(count_leaves(root));
+		
+		
+		inOrder(root);
+		System.out.println();
+		preOrder(root);
+		System.out.println();
+		postOrder(root);
+		
+		System.out.println();
+		levelOrder(root);
+
+	}
+
+}
