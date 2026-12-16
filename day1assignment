@@ -104,3 +104,19 @@ public class TreeMain {
 	}
 
 }
+
+
+output
+Java
+cloud
+python
+5
+2.0
+3
+aws cloud azure Java python 
+Java cloud aws azure python 
+aws azure cloud python Java 
+Java cloud python aws azure 
+
+
+
